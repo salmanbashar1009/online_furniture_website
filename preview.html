@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LuxeFurnish — Premium Furniture, Timeless Design</title>
+<script>
+/* no-flash theme bootstrap (FR-7.2) */
+try{var t=localStorage.getItem('lf-theme');
+if(!t)t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';
+document.documentElement.setAttribute('data-theme',t);}catch(e){}
+</script>
+<style>
+:root{--color-primary:#1A1A1A;--color-secondary:#8B7355;--color-bg:#FAF9F6;--color-surface:#FFF;
+--color-accent:#C4A77D;--color-error:#B3261E;--color-success:#2E7D32;--color-text:#1A1A1A;
+--color-text-secondary:#6B6B6B;--color-divider:#E8E6E1;--shadow-m:0 4px 12px rgba(0,0,0,.10);
+--shadow-h:0 12px 32px rgba(0,0,0,.12);--radius-m:8px;--radius-l:16px;
+--font-heading:'Playfair Display',Georgia,serif;--font-body:'Inter',system-ui,sans-serif}
+:root[data-theme="dark"]{--color-primary:#F5F5F0;--color-secondary:#A89880;--color-bg:#121212;
+--color-surface:#1E1E1E;--color-accent:#D4B896;--color-error:#F2B8B5;--color-success:#81C784;
+--color-text:#F5F5F0;--color-text-secondary:#A0A0A0;--color-divider:#2C2C2C;
+--shadow-m:0 4px 12px rgba(0,0,0,.5);--shadow-h:0 12px 32px rgba(0,0,0,.6)}
+*{box-sizing:border-box}body{margin:0;background:var(--color-bg);color:var(--color-text);
+font-family:var(--font-body);font-size:1rem;line-height:1.6;transition:background-color .2s,color .2s}
+h1,h2,h3{font-family:var(--font-heading);line-height:1.2;margin:0 0 16px}
+a{color:var(--color-secondary);text-decoration:none}
+.container{max-width:1440px;margin:0 auto;padding:0 24px}
+.muted{color:var(--color-text-secondary)}.small{font-size:.8rem}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;
+padding:12px 24px;border-radius:var(--radius-m);border:1px solid transparent;font:inherit;
+font-weight:600;cursor:pointer;transition:all .15s}
+.btn:active{transform:scale(.98)}
+.btn-primary{background:var(--color-primary);color:var(--color-bg)}
+.btn-accent{background:var(--color-accent);color:#1A1A1A}
+.btn-outline{background:transparent;border-color:var(--color-primary);color:var(--color-primary)}
+.btn-block{width:100%}
+.badge{display:inline-block;padding:2px 8px;border-radius:4px;font-size:.75rem;font-weight:600;
+letter-spacing:.04em;text-transform:uppercase}
+.badge-sale{background:var(--color-error);color:#fff}.badge-new{background:var(--color-accent);color:#1A1A1A}
+.price{font-weight:600}.price-sale{color:var(--color-error);margin-right:8px}
+.price-was{text-decoration:line-through;color:var(--color-text-secondary);font-weight:400}
+.icon-btn{position:relative;display:inline-flex;align-items:center;justify-content:center;width:44px;
+height:44px;border:0;border-radius:50%;background:transparent;color:var(--color-text);
+cursor:pointer;font-size:1.2rem}
+.cart-count{position:absolute;top:2px;right:0;min-width:18px;height:18px;padding:0 4px;
+border-radius:999px;background:var(--color-accent);color:#1A1A1A;font-size:.7rem;font-weight:700;
+display:flex;align-items:center;justify-content:center}
+header.site{position:sticky;top:0;z-index:50;background:var(--color-bg);border-bottom:1px solid var(--color-divider)}
+header.site .container{display:flex;align-items:center;gap:32px;height:72px}
+.logo{font-family:var(--font-heading);font-size:1.5rem;font-weight:700;color:var(--color-text)}
+.logo em{color:var(--color-accent);font-style:normal}
+nav.main{display:flex;gap:24px}
+nav.main a{color:var(--color-text);font-weight:500}
+.actions{margin-left:auto;display:flex;gap:8px;align-items:center}
+.hero{position:relative;overflow:hidden;background:var(--color-surface)}
+.slide{display:none;position:relative;animation:fade .6s ease}
+.slide.active{display:block}
+.slide img{width:100%;height:min(70vh,640px);object-fit:cover}
+.caption{position:absolute;inset:auto 0 15% 0;text-align:center;color:#fff;text-shadow:0 2px 12px rgba(0,0,0,.5)}
+.caption h1{color:#fff;font-size:clamp(2rem,4vw,3rem)}
+.dots{position:absolute;bottom:16px;left:50%;transform:translateX(-50%);display:flex;gap:8px}
+.dots button{width:10px;height:10px;border-radius:50%;border:0;background:rgba(255,255,255,.5);cursor:pointer}
+.dots button.active{background:#fff}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+.grid{display:grid;gap:24px;grid-template-columns:repeat(4,1fr)}
+@media(max-width:1023px){.grid{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:767px){.grid{grid-template-columns:repeat(2,1fr)}nav.main{display:none}}
+@media(max-width:479px){.grid{grid-template-columns:1fr}}
+.card{position:relative;background:var(--color-surface);border-radius:var(--radius-m);overflow:hidden;
+transition:box-shadow .2s;display:block;color:var(--color-text)}
+.card:hover{box-shadow:var(--shadow-m);text-decoration:none}
+.card .img-wrap{position:relative;aspect-ratio:4/5;overflow:hidden;background:var(--color-divider)}
+.card .img-wrap img{width:100%;height:100%;object-fit:cover;transition:opacity .25s}
+.card .alt{position:absolute;inset:0;opacity:0}.card:hover .alt{opacity:1}
+.card .badges{position:absolute;top:12px;left:12px;display:flex;gap:6px;z-index:2}
+.card .body{padding:16px}
+.card .vendor{font-size:.8rem;color:var(--color-text-secondary);text-transform:uppercase;letter-spacing:.05em}
+.card h3{font-size:1.1rem;margin:4px 0 8px;font-family:var(--font-body);font-weight:600}
+.delivery{font-size:.8rem;color:var(--color-success);margin-top:6px}
+.section{padding:64px 0}.alt-bg{background:var(--color-surface)}
+.rail{display:grid;grid-auto-flow:column;grid-auto-columns:min(280px,80vw);gap:24px;
+overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px}
+.rail>*{scroll-snap-align:start}
+.trust{display:grid;grid-template-columns:repeat(3,1fr);gap:32px;text-align:center}
+@media(max-width:767px){.trust{grid-template-columns:1fr}}
+.trust .ic{font-size:2rem}
+footer{background:var(--color-surface);border-top:1px solid var(--color-divider);margin-top:64px;
+padding:48px 0 24px;color:var(--color-text-secondary)}
+.f-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:32px}
+@media(max-width:767px){.f-grid{grid-template-columns:1fr 1fr}}
+.f-grid h4{color:var(--color-text);font-size:.9rem;text-transform:uppercase;letter-spacing:.05em}
+.f-grid ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.news{display:flex;gap:8px;margin-top:12px}
+.news input{flex:1;padding:10px 14px;border:1px solid var(--color-divider);border-radius:var(--radius-m);
+font:inherit;background:var(--color-bg);color:var(--color-text)}
+.drawer{position:fixed;top:0;right:0;height:100dvh;width:min(420px,92vw);z-index:61;
+background:var(--color-surface);box-shadow:var(--shadow-h);transform:translateX(100%);
+transition:transform .3s cubic-bezier(.4,0,.2,1);display:flex;flex-direction:column}
+.drawer.open{transform:none}
+.scrim{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:60;display:none}
+.scrim.open{display:block}
+.d-head{display:flex;justify-content:space-between;align-items:center;padding:16px 24px;
+border-bottom:1px solid var(--color-divider)}
+.d-body{flex:1;overflow-y:auto;padding:16px 24px}
+.d-foot{padding:16px 24px;border-top:1px solid var(--color-divider)}
+.line{display:grid;grid-template-columns:72px 1fr auto;gap:12px;padding:12px 0;
+border-bottom:1px solid var(--color-divider)}
+.line img{width:72px;height:72px;object-fit:cover;border-radius:4px}
+.stepper{display:inline-flex;align-items:center;border:1px solid var(--color-divider);
+border-radius:var(--radius-m);overflow:hidden}
+.stepper button{width:36px;height:36px;border:0;background:var(--color-surface);
+color:var(--color-text);cursor:pointer;font-size:1.1rem}
+.stepper span{min-width:40px;text-align:center;font-weight:600}
+.empty{text-align:center;padding:64px 24px}
+.toasts{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);z-index:90;display:flex;
+flex-direction:column;gap:8px}
+.toast{padding:12px 24px;border-radius:var(--radius-m);background:var(--color-success);color:#fff;
+box-shadow:var(--shadow-m);animation:tin .25s}
+@keyframes tin{from{opacity:0;transform:translateY(12px)}to{opacity:1}}
+.search{position:fixed;inset:0;z-index:70;background:var(--color-bg);display:none;overflow-y:auto;
+padding:96px 24px 48px}
+.search.open{display:block}
+.search input{width:100%;max-width:720px;display:block;margin:0 auto;padding:16px 24px;
+font-size:1.25rem;border:1px solid var(--color-divider);border-radius:var(--radius-m);
+background:var(--color-surface);color:var(--color-text)}
+.hits{max-width:720px;margin:32px auto;display:grid;gap:8px}
+.hit{display:flex;gap:16px;align-items:center;padding:12px;border-radius:var(--radius-m);
+background:var(--color-surface);border:1px solid var(--color-divider);color:var(--color-text)}
+.hit img{width:56px;height:56px;object-fit:cover;border-radius:4px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<header class="site"><div class="container">
+  <a class="logo" href="#" onclick="go('home');return false">Luxe<em>Furnish</em></a>
+  <nav class="main">
+    <a href="#" onclick="go('home');return false">Home</a>
+    <a href="#" onclick="go('catalog');return false">Collections</a>
+    <a href="#" onclick="openCart();return false">Checkout</a>
+  </nav>
+  <div class="actions">
+    <button class="icon-btn" aria-label="Search" onclick="openSearch()">⌕</button>
+    <button class="icon-btn" id="themeBtn" aria-label="Toggle theme" onclick="toggleTheme()">☾</button>
+    <button class="icon-btn" aria-label="Open cart" onclick="openCart()">🛍<span class="cart-count" id="cartCount" style="display:none">0</span></button>
+  </div>
+</div></header>
+
+<main id="view"></main>
+
+<footer><div class="container">
+  <div class="f-grid">
+    <div><h4>LuxeFurnish</h4><p>Premium furniture, handcrafted in small batches. Free delivery
+    over $1,500 and a 5-year structural warranty.</p>
+      <div class="news"><input id="nl" type="email" placeholder="you@example.com">
+      <button class="btn btn-primary" onclick="subscribe()">Join</button></div>
+      <p class="small" id="nlMsg" style="color:var(--color-error)"></p></div>
+    <div><h4>Shop</h4><ul><li><a href="#" onclick="go('catalog');return false">Prato</a></li>
+      <li><a href="#" onclick="go('catalog');return false">Nube</a></li>
+      <li><a href="#" onclick="go('catalog');return false">Tavola</a></li>
+      <li><a href="#" onclick="go('catalog');return false">Lumi</a></li></ul></div>
+    <div><h4>Company</h4><ul><li><a href="#">Our Story</a></li><li><a href="#">Showrooms</a></li>
+      <li><a href="#">Contact</a></li></ul></div>
+    <div><h4>Support</h4><ul><li><a href="#">Shipping</a></li><li><a href="#">Returns</a></li>
+      <li><a href="#">Warranty</a></li></ul></div>
+  </div>
+  <p class="small">© 2026 LuxeFurnish · Visa · Mastercard · Amex · Apple Pay</p>
+</div></footer>
+
+<div class="scrim" id="scrim" onclick="closeAll()"></div>
+<aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-label="Shopping cart">
+  <div class="d-head"><h3 id="dTitle">Your Cart</h3>
+  <button class="icon-btn" onclick="closeAll()" aria-label="Close">×</button></div>
+  <div class="d-body" id="dBody"></div>
+  <div class="d-foot" id="dFoot"></div>
+</aside>
+
+<div class="search" id="search" role="dialog" aria-modal="true" aria-label="Search">
+  <div class="container">
+    <button class="btn btn-outline btn-sm" onclick="closeAll()">× Close</button>
+    <div style="height:16px"></div>
+    <input id="q" type="search" placeholder="Search sofas, lamps, collections…" aria-label="Search products">
+    <div class="hits" id="hits"></div>
+  </div>
+</div>
+
+<div class="toasts" id="toasts" role="status" aria-live="polite"></div>
+
+<script>
+/* ---------- mock catalog (mirrors MockCatalogDataSource) ---------- */
+const U = id => `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=900&q=70`;
+const PRODUCTS = [
+ ['prato-sofa-3s','Prato 3-Seater Sofa','Prato',2499,1999,'Velvet',['prato','sofas'],'1592078615290-033ee584e267','1555041469-a586c61ea9bc',1,4.8],
+ ['prato-sofa-2s','Prato Loveseat','Prato',1899,1599,'Velvet',['prato','sofas'],'1540574163026-643ea20ade25','1513694203232-719a280e022f',1,4.7],
+ ['prato-sectional','Prato Modular Sectional','Prato',3499,null,'Velvet',['prato','sofas'],'1550254478-ead40cc54513','1567016432779-094069958ea5',0,4.9],
+ ['prato-ottoman','Prato Ottoman','Prato',649,549,'Velvet',['prato','sofas'],'1586023492125-27b2c045efd7','1493663284031-b7e3aefcae8e',1,4.5],
+ ['nube-armchair','Nube Lounge Armchair','Nube',1299,null,'Bouclé',['nube','armchairs'],'1586023492125-27b2c045efd7','1592078615290-033ee584e267',0,4.9],
+ ['nube-swivel','Nube Swivel Chair','Nube',999,849,'Bouclé',['nube','armchairs'],'1519947486511-46149fa0a254','1567538096630-e0c55bd6374c',1,4.6],
+ ['nube-reading','Nube Reading Chair','Nube',1149,null,'Linen',['nube','armchairs'],'1538688525198-9b88f6f53126','1583845112203-29329902332e',0,4.4],
+ ['tavola-dining','Tavola Oak Dining Table','Tavola',1799,null,'Solid Oak',['tavola','tables'],'1533090481720-856c6e3c1fdc','1524758631624-e2822e304c36',0,4.8],
+ ['tavola-coffee','Tavola Round Coffee Table','Tavola',699,599,'Solid Oak',['tavola','tables'],'1533090161767-e6ffed986c88','1499933374294-4584851497cc',1,4.7],
+ ['tavola-console','Tavola Console Table','Tavola',899,null,'Walnut',['tavola','tables'],'1449247709967-da2c4e4b1f5d','1503602642458-232111445657',0,4.5],
+ ['lumi-floor','Lumi Arc Floor Lamp','Lumi',449,null,'Brushed Brass',['lumi','lighting'],'1507473885765-e6ed057f782c','1513506003901-1e6a229e2d15',0,4.6],
+ ['lumi-pendant','Lumi Globe Pendant','Lumi',329,279,'Opal Glass',['lumi','lighting'],'1543198126-a8ad8e47fb22','1519710164239-da123dc03ef4',1,4.3],
+].map(([id,name,vendor,regularPrice,salePrice,material,categories,a,b,isNew,rating])=>({
+ id,name,vendor,regularPrice,salePrice,material,categories,images:[U(a),U(b)],isNew,rating,
+ sku:id.toUpperCase().replaceAll('-','·'),delivery:'2–4 weeks',
+ description:`The ${name} by ${vendor} pairs ${material} construction with a silhouette designed to age gracefully. Hand-finished, kiln-dried hardwood frame; high-resilience foam wrapped in feather.`}));
+const money = n => '$' + n.toLocaleString('en-US',{maximumFractionDigits:0});
+const price = p => p.salePrice && p.salePrice < p.regularPrice
+ ? `<span class="price-sale">${money(p.salePrice)}</span><span class="price-was">${money(p.regularPrice)}</span>`
+ : `<span class="price">${money(p.regularPrice)}</span>`;
+const badges = p => `<div class="badges">${p.salePrice&&p.salePrice<p.regularPrice?`<span class="badge badge-sale">-${Math.round((1-p.salePrice/p.regularPrice)*100)}%</span>`:''}${p.isNew?'<span class="badge badge-new">New</span>':''}</div>`;
+
+/* ---------- cart (localStorage persisted) ---------- */
+let cart = [];
+try{ cart = JSON.parse(localStorage.getItem('lf-cart')||'[]'); }catch(e){ cart = []; }
+const saveCart = () => { try{ localStorage.setItem('lf-cart',JSON.stringify(cart)); }catch(e){} renderCart(); };
+const subtotal = () => cart.reduce((s,i)=>s+i.unitPrice*i.qty,0);
+const shipping = () => !cart.length||subtotal()>=1500 ? 0 : 49;
+const count = () => cart.reduce((s,i)=>s+i.qty,0);
+
+function addToCart(id,qty=1){
+  const p = PRODUCTS.find(x=>x.id===id); const unit = p.salePrice||p.regularPrice;
+  const ex = cart.find(i=>i.id===id);
+  if(ex) ex.qty = Math.min(10,ex.qty+qty);
+  else cart.push({id,name:p.name,vendor:p.vendor,img:p.images[0],unitPrice:unit,qty:Math.min(10,qty)});
+  saveCart(); toast(`Added ${p.name} to cart.`);
+}
+function setQty(id,q){ if(q<1) cart=cart.filter(i=>i.id!==id); else {const i=cart.find(x=>x.id===id); i.qty=Math.min(10,q);} saveCart(); }
+
+function renderCart(){
+  const c = document.getElementById('cartCount');
+  c.style.display = count()? 'flex':'none'; c.textContent = count();
+  document.getElementById('dTitle').textContent = `Your Cart (${count()})`;
+  const b=document.getElementById('dBody'), f=document.getElementById('dFoot');
+  if(!cart.length){
+    b.innerHTML = `<div class="empty"><p class="muted">Your cart is empty.</p>
+      <button class="btn btn-primary" onclick="closeAll();go('catalog')">Start shopping</button></div>`;
+    f.innerHTML=''; return;
+  }
+  b.innerHTML = cart.map(i=>`<div class="line">
+    <img src="${i.img}" alt="">
+    <div><strong>${i.name}</strong><div class="small muted">${i.vendor}</div>
+      <span class="stepper"><button onclick="setQty('${i.id}',${i.qty-1})" aria-label="Decrease">−</button>
+      <span>${i.qty}</span>
+      <button onclick="setQty('${i.id}',${i.qty+1})" aria-label="Increase">+</button></span></div>
+    <div style="text-align:right"><strong>${money(i.unitPrice*i.qty)}</strong><br>
+      <button class="btn btn-outline btn-sm" style="min-height:32px;padding:4px 12px" onclick="setQty('${i.id}',0)">Remove</button></div>
+  </div>`).join('');
+  f.innerHTML = `<p><strong>Subtotal: ${money(subtotal())}</strong></p>
+    <p class="small muted">Shipping: ${shipping()?money(shipping())+' (free over $1,500)':'Free'}</p>
+    <button class="btn btn-primary btn-block" onclick="toast('Checkout is a preview in this demo')">Proceed to Checkout</button>`;
+}
+
+/* ---------- views ---------- */
+function card(p){
+  return `<a class="card" href="#" onclick="go('product','${p.id}');return false" aria-label="${p.name}, ${p.vendor}">
+    ${badges(p)}<div class="img-wrap"><img loading="lazy" src="${p.images[0]}" alt="${p.name}">
+    <img class="alt" loading="lazy" src="${p.images[1]}" alt="" aria-hidden="true"></div>
+    <div class="body"><div class="vendor">${p.vendor}</div><h3>${p.name}</h3>${price(p)}
+    <div class="delivery">🚚 ${p.delivery}</div></div></a>`;
+}
+const view = document.getElementById('view');
+function go(page,arg){
+  if(page==='home'){
+    view.innerHTML = `
+    <div class="hero" id="hero">${[
+      ['1555041469-a586c61ea9bc','The Prato Collection','Sculptural velvet seating'],
+      ['1586023492125-27b2c045efd7','The Nube Collection','Cloud-soft armchairs'],
+      ['1524758631624-e2822e304c36','The Tavola Collection','Tables built for generations']]
+      .map(([img,t,s],i)=>`<div class="slide${i?'':' active'}">
+        <img ${i?'loading="lazy"':'fetchpriority="high"'} src="${U(img)}" alt="${t}">
+        <div class="caption"><h1>${t}</h1><p>${s}</p>
+        <button class="btn btn-accent" onclick="go('catalog')">Shop now</button></div></div>`).join('')}
+      <div class="dots">${[0,1,2].map(i=>`<button class="${i?'':'active'}" aria-label="Slide ${i+1}" onclick="setSlide(${i})"></button>`).join('')}</div>
+    </div>
+    <div class="container section"><h2>Shop by Collection</h2>
+      <div class="grid">${['Prato|1555041469-a586c61ea9bc','Nube|1586023492125-27b2c045efd7','Tavola|1524758631624-e2822e304c36','Lumi|1513506003901-1e6a229e2d15']
+      .map(s=>{const[n,img]=s.split('|');return `<a class="card" href="#" onclick="go('catalog');return false">
+        <img loading="lazy" src="${U(img)}" alt="${n}" style="aspect-ratio:4/3;object-fit:cover;width:100%">
+        <div class="body"><h3>${n}</h3></div></a>`}).join('')}</div></div>
+    <div class="alt-bg section"><div class="container"><h2>New Arrivals</h2>
+      <div class="rail">${PRODUCTS.filter(p=>p.isNew).map(card).join('')}</div></div></div>
+    <div class="container section" style="max-width:720px"><h2>Crafted for decades, not seasons</h2>
+      <p class="muted">Every LuxeFurnish piece begins as sustainably harvested hardwood and
+      full-grain, hand-finished upholstery. We build slowly so your home lasts.</p>
+      <button class="btn btn-accent" onclick="go('catalog')">Explore the Prato Collection</button></div>
+    <div class="container section"><div class="trust">
+      ${['🚚|Free Delivery|On all orders over $1,500','🛡|5-Year Warranty|Structural coverage, always','💬|Concierge Support|7 days a week, 9am–9pm']
+      .map(s=>{const[ic,t,b]=s.split('|');return `<div><div class="ic">${ic}</div><h4>${t}</h4><p class="muted">${b}</p></div>`}).join('')}
+    </div></div>`;
+    startHero();
+  }
+  if(page==='catalog'){
+    view.innerHTML = `<div class="container section">
+      <h1>All Products</h1><p class="muted">Every piece across all four LuxeFurnish collections.</p>
+      <div class="grid" style="margin-top:32px">${PRODUCTS.map(card).join('')}</div></div>`;
+  }
+  if(page==='product'){
+    const p = PRODUCTS.find(x=>x.id===arg);
+    const rel = PRODUCTS.filter(x=>x.id!==p.id && x.categories.some(c=>p.categories.includes(c))).slice(0,4);
+    view.innerHTML = `<div class="container section">
+      <p class="small muted"><a href="#" onclick="go('home');return false">Home</a> / Collections / ${p.vendor} / <strong>${p.name}</strong></p>
+      <div style="display:grid;grid-template-columns:1.1fr 1fr;gap:48px;margin-top:24px" class="pdp">
+        <div><div style="border-radius:8px;overflow:hidden;background:var(--color-divider)">
+          <img id="mainImg" src="${p.images[0]}" alt="${p.name}" style="width:100%;aspect-ratio:4/3;object-fit:cover">
+          <div style="display:flex;gap:12px;padding:12px">${p.images.map((im,i)=>
+            `<button class="icon-btn" style="border:2px solid ${i?'transparent':'var(--color-accent)'};border-radius:4px;width:72px;height:72px;padding:0" onclick="document.getElementById('mainImg').src='${im}'" aria-label="Show image ${i+1}"><img src="${im}" style="width:100%;height:100%;object-fit:cover" alt=""></button>`).join('')}</div>
+        </div></div>
+        <div><p class="small muted">${p.vendor} · SKU ${p.sku}</p><h1>${p.name}</h1>
+          <p>${price(p)} ${p.salePrice?`<span class="badge badge-sale">Save ${Math.round((1-p.salePrice/p.regularPrice)*100)}%</span>`:''}</p>
+          <p class="delivery">🚚 Estimated delivery: ${p.delivery}</p>
+          <div style="display:flex;gap:16px;margin:24px 0;align-items:center">
+            <span class="stepper"><button onclick="stepQty(-1)" aria-label="Decrease">−</button>
+            <span id="qty">1</span><button onclick="stepQty(1)" aria-label="Increase">+</button></span>
+            <button class="btn btn-primary" onclick="addToCart('${p.id}',+document.getElementById('qty').textContent)">Add to Cart</button>
+          </div>
+          <h3 style="font-size:1.2rem">Overview</h3><p class="muted">${p.description}</p>
+          <h3 style="font-size:1.2rem">Specifications</h3>
+          <ul><li>Material: ${p.material}</li><li>SKU: ${p.sku}</li><li>Rating: ${p.rating} / 5</li></ul>
+          <h3 style="font-size:1.2rem">Shipping</h3>
+          <p class="muted">White-glove delivery in ${p.delivery}. Free over $1,500; $49 flat fee below. 30-day returns.</p>
+        </div>
+      </div>
+      <h2 style="margin-top:32px">You may also like</h2>
+      <div class="rail">${rel.map(card).join('')}</div></div>`;
+  }
+  window.scrollTo(0,0);
+}
+function stepQty(d){ const q=document.getElementById('qty'); q.textContent=Math.min(10,Math.max(1,+q.textContent+d)); }
+
+/* ---------- hero carousel (6s auto-advance, US-1.1) ---------- */
+let heroTimer=null, slide=0;
+function setSlide(i){ slide=i;
+  document.querySelectorAll('.slide').forEach((s,j)=>s.classList.toggle('active',j===i));
+  document.querySelectorAll('.dots button').forEach((d,j)=>d.classList.toggle('active',j===i)); }
+function startHero(){ clearInterval(heroTimer);
+  heroTimer=setInterval(()=>setSlide((slide+1)%3),6000); }
+
+/* ---------- islands ---------- */
+function openCart(){ renderCart(); document.getElementById('drawer').classList.add('open');
+  document.getElementById('scrim').classList.add('open'); }
+function openSearch(){ document.getElementById('search').classList.add('open');
+  document.getElementById('q').focus(); }
+function closeAll(){ document.getElementById('drawer').classList.remove('open');
+  document.getElementById('scrim').classList.remove('open');
+  document.getElementById('search').classList.remove('open'); }
+document.addEventListener('keydown', e=>{ if(e.key==='Escape') closeAll(); });
+
+function toggleTheme(){ const r=document.documentElement;
+  const next=r.getAttribute('data-theme')==='dark'?'light':'dark';
+  r.setAttribute('data-theme',next);
+  try{localStorage.setItem('lf-theme',next);}catch(e){}
+  document.getElementById('themeBtn').textContent = next==='dark'?'☀':'☾'; }
+document.getElementById('themeBtn').textContent =
+  document.documentElement.getAttribute('data-theme')==='dark'?'☀':'☾';
+
+let debounce=null; /* 300ms debounced search (US-6.1) */
+document.getElementById('q').addEventListener('input',e=>{
+  clearTimeout(debounce);
+  debounce=setTimeout(()=>{
+    const q=e.target.value.trim().toLowerCase();
+    const hits = q? PRODUCTS.filter(p=>`${p.name} ${p.vendor} ${p.description}`.toLowerCase().includes(q)) : [];
+    document.getElementById('hits').innerHTML = q && !hits.length
+      ? `<div class="empty"><p>No results for "${e.target.value}".</p>
+         <p class="muted">Try "sofa", "oak" or "lamp".</p></div>`
+      : hits.map(p=>`<a class="hit" href="#" onclick="closeAll();go('product','${p.id}');return false">
+        <img src="${p.images[0]}" alt=""><div><strong>${p.name}</strong>
+        <div class="small muted">${p.vendor} · ${money(p.salePrice||p.regularPrice)}</div></div></a>`).join('');
+  },300);
+});
+
+function toast(msg){ const t=document.createElement('div'); t.className='toast'; t.textContent=msg;
+  document.getElementById('toasts').appendChild(t);
+  setTimeout(()=>t.remove(),3500); }
+function subscribe(){ const v=document.getElementById('nl').value.trim();
+  const ok=/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v);
+  document.getElementById('nlMsg').textContent = ok? '' : 'Enter a valid email address.';
+  if(ok){ toast('Thanks! Check your inbox to confirm.'); document.getElementById('nl').value=''; } }
+
+/* ---------- boot ---------- */
+go('home'); renderCart();
+</script>
+</body>
+</html>
